@@ -5,13 +5,7 @@ import EventCard from '../components/EventCard.jsx'
 import EventModal from '../components/EventModal.jsx'
 import Loading from '../components/Loading.jsx'
 import Spinner from '../components/Spinner.jsx'
-
-const getJson = (url) =>
-  fetch(url).then((res) =>
-    res.ok
-      ? res.json()
-      : Promise.reject(new Error(`Request failed (${res.status})`)),
-  )
+import { getJson } from '../api.js'
 
 // Browser location, used for the distance shown on each tile and the distance filter
 function useUserLocation() {

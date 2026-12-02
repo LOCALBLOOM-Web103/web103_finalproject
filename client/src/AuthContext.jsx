@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import Loading from './components/Loading.jsx'
+import { getJson } from './api.js'
 
 const AuthContext = createContext(null)
 
@@ -11,8 +12,7 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('/auth/me')
-      .then((res) => (res.ok ? res.json() : null))
+    getJson('/auth/me')
       .then(setUser)
       .catch(() => setUser(null))
       .finally(() => setLoading(false))

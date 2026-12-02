@@ -7,6 +7,7 @@ import { useToast } from '../ToastContext.jsx'
 import Loading from '../components/Loading.jsx'
 import Spinner from '../components/Spinner.jsx'
 import SaveButton from '../components/SaveButton.jsx'
+import { getJson } from '../api.js'
 
 // Poster border colors: the dashboard tile palette. Old Lace is left out because it would
 // disappear against the page's cream background.
@@ -62,20 +63,11 @@ function EventPage() {
   }
 
   useEffect(() => {
-    fetch(`/api/events/${id}`)
-      .then((res) =>
-        res.ok
-          ? res.json()
-          : Promise.reject(
-              new Error(
-                res.status === 404
-                  ? 'Event not found'
-                  : `Request failed (${res.status})`,
-              ),
-            ),
-      )
+    getJson(`/api/events/${id}`)
       .then(setEvent)
-      .catch((err) => setError(err.message))
+      .catch((err) =>
+        setError(err.status === 404 ? 'Event not found' : err.message),
+      )
   }, [id])
 
   if (error)

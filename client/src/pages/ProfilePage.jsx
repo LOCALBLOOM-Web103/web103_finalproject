@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { formatShortDate } from '../format.js'
 import Loading from '../components/Loading.jsx'
 import SavedNote from '../components/SavedNote.jsx'
+import { getJson } from '../api.js'
 
 // Container + view for /profile (wrapped in RequireAuth in App.jsx)
 function ProfilePage() {
@@ -10,12 +11,7 @@ function ProfilePage() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    fetch('/api/profile')
-      .then((res) =>
-        res.ok
-          ? res.json()
-          : Promise.reject(new Error(`Request failed (${res.status})`)),
-      )
+    getJson('/api/profile')
       .then(setProfile)
       .catch((err) => setError(err.message))
   }, [])
