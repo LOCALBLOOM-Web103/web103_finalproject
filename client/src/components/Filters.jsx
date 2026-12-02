@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import FilterBar from './FilterBar.jsx'
+import { getJson } from '../api.js'
 
 // Container for FilterBar: loads the activity types and keeps the filters in the URL,
 // so Dashboard can read them. Lives in the site header on the home page.
@@ -10,8 +11,7 @@ function Filters() {
 
   useEffect(() => {
     // Filters still work by URL if the options fail to load
-    fetch('/api/activity-types')
-      .then((res) => (res.ok ? res.json() : []))
+    getJson('/api/activity-types')
       .then(setActivityTypes)
       .catch(() => {})
   }, [])

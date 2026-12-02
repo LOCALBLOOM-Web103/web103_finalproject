@@ -7,13 +7,7 @@ import Loading from '../components/Loading.jsx'
 import Spinner from '../components/Spinner.jsx'
 import { useToast } from '../ToastContext.jsx'
 import { US_STATES } from '../../../shared/usStates.js'
-
-const getJson = (url) =>
-  fetch(url).then((res) =>
-    res.ok
-      ? res.json()
-      : Promise.reject(new Error(`Request failed (${res.status})`)),
-  )
+import { getJson } from '../api.js'
 
 // Cloudinary's free plan allows 10 MB; 5 MB keeps uploads quick on phones
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024

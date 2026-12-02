@@ -4,6 +4,7 @@ import { useAuth } from '../AuthContext.jsx'
 import { useToast } from '../ToastContext.jsx'
 import Loading from '../components/Loading.jsx'
 import Spinner from '../components/Spinner.jsx'
+import { getJson } from '../api.js'
 
 const EMPTY = {
   name: '',
@@ -30,18 +31,7 @@ function VenueForm() {
   useEffect(() => {
     if (!isEdit) return
     let stale = false
-    fetch(`/api/venues/${id}`)
-      .then((res) =>
-        res.ok
-          ? res.json()
-          : Promise.reject(
-              new Error(
-                res.status === 404
-                  ? 'Venue not found'
-                  : `Request failed (${res.status})`,
-              ),
-            ),
-      )
+    getJson(`/api/venues/${id}`)
       .then((venue) => {
         if (stale) return
         if (venue.owner_id !== user.id) {
@@ -56,7 +46,8 @@ function VenueForm() {
         )
       })
       .catch((err) => {
-        if (!stale) setLoadError(err.message)
+        if (!stale)
+          setLoadError(err.status === 404 ? 'Venue not found' : err.message)
       })
     return () => {
       stale = true

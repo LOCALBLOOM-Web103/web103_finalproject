@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Loading from '../components/Loading.jsx'
 import Spinner from '../components/Spinner.jsx'
+import { getJson } from '../api.js'
 import { useConfirm } from '../ConfirmContext.jsx'
 import { useToast } from '../ToastContext.jsx'
 
@@ -18,13 +19,7 @@ function VenuesPage() {
 
     async function loadVenues() {
       try {
-        const response = await fetch('/api/venues/mine')
-
-        if (!response.ok) {
-          throw new Error(`Unable to load venues (HTTP ${response.status}).`)
-        }
-
-        const data = await response.json()
+        const data = await getJson('/api/venues/mine')
 
         if (!Array.isArray(data)) {
           throw new Error('Unexpected venue response.')

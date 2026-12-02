@@ -5,6 +5,7 @@ import Loading from '../components/Loading.jsx'
 import Spinner from '../components/Spinner.jsx'
 import { useConfirm } from '../ConfirmContext.jsx'
 import { useToast } from '../ToastContext.jsx'
+import { getJson } from '../api.js'
 
 // Container + view for /my-events (wrapped in RequireAuth in App.jsx): the events you posted
 function MyEventsPage() {
@@ -15,12 +16,7 @@ function MyEventsPage() {
   const [deletingId, setDeletingId] = useState(null)
 
   useEffect(() => {
-    fetch('/api/profile')
-      .then((res) =>
-        res.ok
-          ? res.json()
-          : Promise.reject(new Error(`Request failed (${res.status})`)),
-      )
+    getJson('/api/profile')
       .then((profile) => setEvents(profile.events))
       .catch((err) => setError(err.message))
   }, [])
